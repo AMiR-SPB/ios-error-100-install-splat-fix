@@ -1,5 +1,11 @@
 # Fix iPhone Error 100 / 0x06A6 `install_splat` without losing data
 
+[![tests](https://github.com/AMiR-SPB/ios-error-100-install-splat-fix/actions/workflows/test.yml/badge.svg)](https://github.com/AMiR-SPB/ios-error-100-install-splat-fix/actions/workflows/test.yml)
+![platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
+![python](https://img.shields.io/badge/python-3.8%2B-informational)
+![license](https://img.shields.io/badge/license-MIT-green)
+![lang](https://img.shields.io/badge/docs-English%20%7C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-orange)
+
 **English** | [فارسی](README.fa.md)
 
 Your iPhone or iPad was updating with **keep data** (Finder, iTunes, Apple Devices, 3uTools…), the update failed at about 90–95 %, and now the device is stuck in Recovery Mode or on the Apple logo. Each retry fails at the same point with **Error 100**. If you have no backup, this guide may get the device booting again **with all user data still there**.
@@ -7,6 +13,16 @@ Your iPhone or iPad was updating with **keep data** (Finder, iTunes, Apple Devic
 > ⚠️ **Experimental, no guarantee. You use it at your own risk.** The method is based on community reports and one tested case (listed below). Read [Is this your problem?](#1-is-this-your-problem) first. If your log shows a different error, this fix will not help you.
 
 ---
+
+## ⚡ Quick start (Windows, about 15 minutes)
+
+1. Install [Python 3](https://python.org) (tick **Add python.exe to PATH**) and [3uTools](https://www.3u.com).
+2. Download this repo (**Code → Download ZIP**) and the IPSW for your device and target iOS from [ipsw.me](https://ipsw.me).
+3. **Drag the `.ipsw` onto `patch_ipsw.cmd`.** It creates `…_mod.ipsw` with the fix applied.
+4. 3uTools → **Smart Flash → Import Local Firmware → `…_mod.ipsw` → Keep → Flash**.
+5. On the phone: **Swipe up to recover** → passcode → wait 1–3 h → **back up**.
+
+Full guide: [docs/en/windows.md](docs/en/windows.md)
 
 ## How it fails
 
@@ -37,6 +53,21 @@ All of the following must be true:
 
 How to get the log and read it → [docs/en/diagnose.md](docs/en/diagnose.md)
 
+```mermaid
+flowchart TD
+    A[Update with keep data failed at ~94%] --> B{Log shows install_splat +<br/>Failed preallocation due to space?}
+    B -- No --> X[Different problem.<br/>See FAQ / diagnose.md]
+    B -- Yes --> C[Get the same or newer, still-signed IPSW]
+    C --> D[Raise MinimumSystemPartition +1387<br/>in the Upgrade identity only]
+    D --> E{Platform}
+    E -- Windows --> F[3uTools: Import fw_mod.ipsw → Keep → Flash]
+    E -- macOS / Linux --> G[idevicerestore --variant Customer Upgrade Install]
+    F --> H[install_splat result=0 → Restore Finished]
+    G --> H
+    H --> I[Swipe up to recover → passcode → Data Recovery 1–3 h]
+    I --> J[Phone boots → BACK UP NOW]
+```
+
 ## 2. Choose your platform
 
 | Platform | Tool | Guide | Status |
@@ -48,7 +79,13 @@ How to get the log and read it → [docs/en/diagnose.md](docs/en/diagnose.md)
 
 Problems or questions? → **[FAQ & troubleshooting](docs/en/faq.md)**
 
-## 3. The script
+## 3. The tools
+
+| File | What it does |
+|---|---|
+| [`patch_msp.py`](patch_msp.py) | Shows, patches or suggests the value (`show` / `patch` / `suggest`). |
+| [`patch_ipsw.cmd`](patch_ipsw.cmd) | Windows: drag & drop an `.ipsw` onto it → `_mod.ipsw` with +1387. |
+| [`redact_log.py`](redact_log.py) | Removes serial, ECID, UDID, e-mails and user names from a log **before you share it**. |
 
 [`patch_msp.py`](patch_msp.py) runs on Windows, macOS and Linux. It needs Python 3.8+ and uses only the standard library.
 
@@ -92,6 +129,10 @@ These are community reports (not independently verified), plus the author's own 
 | iPhone 16 Pro | — | +1387 | — | Reddit |
 
 One user with an iPhone 14 Pro reported that the method did not work for them, without details. Results can vary.
+
+## Help others
+
+Did it work, or not? **[Report your result](../../issues/new?template=result.yml)** (run `redact_log.py` first). Each report makes the results table more reliable for the next person.
 
 ## Related projects (same root cause, different approach)
 

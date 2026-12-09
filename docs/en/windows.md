@@ -34,6 +34,9 @@ If more than one board appears, find yours: 3uTools shows the *Model Identifier*
 
 ## Step 3: Create the patched IPSW
 
+### Easiest: drag & drop
+Drag `fw.ipsw` onto **`patch_ipsw.cmd`** (from this repo, kept next to `patch_msp.py`). It shows the identities, asks for your board if needed, and writes `fw_mod.ipsw` with +1387. Then go to step 4.
+
 ### Option A: the script (recommended)
 ```bat
 python patch_msp.py patch fw.ipsw --add 1387 --device-class d74ap

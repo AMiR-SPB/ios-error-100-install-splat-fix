@@ -1,0 +1,42 @@
+name: "🆘 Help / کمک می‌خواهم"
+description: "Stuck? Share the details. / گیر کردی؟ جزئیات را بفرست."
+title: "[Help] <device> — <short description>"
+labels: ["help"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the [FAQ](https://github.com/AMiR-SPB/ios-error-100-install-splat-fix/blob/main/docs/en/faq.md) / [سؤال‌های رایج](https://github.com/AMiR-SPB/ios-error-100-install-splat-fix/blob/main/docs/fa/faq.md) first.
+        **Do NOT choose Erase / Restore while you wait for an answer.** / **تا جواب بگیری، Erase یا Restore نزن.**
+  - type: input
+    id: device
+    attributes: { label: "Device & board / مدل و برد", placeholder: "iPhone 13 (iPhone14,5, d17ap)" }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: "iOS from → to / نسخه‌ی iOS از ← به" }
+    validations: { required: true }
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool / ابزار
+      options: ["Windows – 3uTools", "macOS – idevicerestore", "Linux – idevicerestore", "Other / سایر"]
+    validations: { required: true }
+  - type: textarea
+    id: tried
+    attributes: { label: "What did you try? / چه کارهایی کردی؟" }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (redacted) / لاگ (سانسورشده)
+      description: "Run `python3 redact_log.py yourlog.txt` and paste the lines around space_checks / install_splat / the error."
+      render: text
+    validations: { required: true }
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / حریم خصوصی
+      options:
+        - label: "I removed serial number, ECID, UDID and personal names / سریال، ECID، UDID و اسم‌های شخصی را پاک کردم"
+          required: true

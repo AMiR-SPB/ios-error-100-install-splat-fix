@@ -2,6 +2,16 @@
 
 # رفع خطای ۱۰۰ آیفون (0x06A6 `install_splat`) بدون پاک شدن اطلاعات
 
+</div>
+
+[![tests](https://github.com/AMiR-SPB/ios-error-100-install-splat-fix/actions/workflows/test.yml/badge.svg)](https://github.com/AMiR-SPB/ios-error-100-install-splat-fix/actions/workflows/test.yml)
+![platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
+![python](https://img.shields.io/badge/python-3.8%2B-informational)
+![license](https://img.shields.io/badge/license-MIT-green)
+![lang](https://img.shields.io/badge/docs-English%20%7C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-orange)
+
+<div dir="rtl">
+
 [English](README.md) | **فارسی**
 
 داشتی آیفون یا آیپد را **با حفظ اطلاعات** آپدیت می‌کردی (با Finder، iTunes، Apple Devices، 3uTools و…). آپدیت حدود ۹۰ تا ۹۵ درصد جلو رفت و خطا داد. حالا گوشی در **Recovery Mode** یا روی لوگوی اپل گیر کرده است و هر بار که دوباره امتحان می‌کنی، در همان نقطه **خطای ۱۰۰** می‌دهد. اگر بکاپ نداری، این راهنما شاید بتواند گوشی را **با همه‌ی اطلاعاتش** دوباره بالا بیاورد.
@@ -9,6 +19,16 @@
 > ⚠️ **این روش آزمایشی است و هیچ تضمینی ندارد. مسئولیت استفاده با خودت است.** روش بر اساس گزارش کاربران و یک تجربه‌ی تست‌شده (جدول پایین صفحه) نوشته شده است. اول بخش [آیا مشکل تو همین است؟](#۱-آیا-مشکل-تو-همین-است) را بخوان. اگر خطای لاگ تو چیز دیگری است، این روش کمکی نمی‌کند.
 
 ---
+
+## ⚡ شروع سریع (ویندوز، حدود ۱۵ دقیقه)
+
+1. [Python 3](https://python.org) را نصب کن (تیک **Add python.exe to PATH** را بزن) و [3uTools](https://www.3u.com) را هم نصب کن.
+2. این ریپو را دانلود کن (**Code ← Download ZIP**) و IPSW مخصوص گوشی و نسخه‌ی مقصدت را از [ipsw.me](https://ipsw.me) بگیر.
+3. **فایل `.ipsw` را روی `patch_ipsw.cmd` بکش و رها کن.** فایل `…_mod.ipsw` با تغییر لازم ساخته می‌شود.
+4. در 3uTools: **Smart Flash ← Import Local Firmware ← فایل `…_mod.ipsw` ← Keep ← Flash**.
+5. روی گوشی: **Swipe up to recover** ← رمز ← ۱ تا ۳ ساعت صبر ← **بکاپ بگیر**.
+
+راهنمای کامل: [docs/fa/windows.md](docs/fa/windows.md)
 
 ## مشکل از کجاست؟
 
@@ -39,6 +59,25 @@ CHECKPOINT FAILURE:(FAILURE:100) [0x06A6] install_splat [0]D(failed to install s
 
 گرفتن لاگ و خواندن آن ← [docs/fa/diagnose.md](docs/fa/diagnose.md)
 
+<div dir="ltr">
+
+```mermaid
+flowchart TD
+    A[آپدیت با حفظ اطلاعات در ۹۴٪ خطا داد] --> B{در لاگ install_splat و<br/>Failed preallocation due to space هست؟}
+    B -- نه --> X[مشکل دیگری است<br/>سؤال‌های رایج را ببین]
+    B -- بله --> C[IPSW همان نسخه یا جدیدتر که هنوز امضا می‌شود]
+    C --> D[MinimumSystemPartition را ۱۳۸۷ تا بیشتر کن<br/>فقط در بخش Upgrade]
+    D --> E{سیستم‌عامل}
+    E -- ویندوز --> F[3uTools: وارد کردن fw_mod.ipsw ← Keep ← Flash]
+    E -- مک / لینوکس --> G[idevicerestore با variant آپگرید]
+    F --> H[install_splat موفق ← Restore Finished]
+    G --> H
+    H --> I[Swipe up to recover ← رمز ← Data Recovery ۱ تا ۳ ساعت]
+    I --> J[گوشی بالا آمد ← فوراً بکاپ بگیر]
+```
+
+</div>
+
 ## ۲. سیستم‌عاملت را انتخاب کن
 
 | سیستم‌عامل | ابزار | راهنما | وضعیت |
@@ -50,7 +89,13 @@ CHECKPOINT FAILURE:(FAILURE:100) [0x06A6] install_splat [0]D(failed to install s
 
 مشکل یا سؤال داری؟ ← **[سؤال‌های رایج و رفع مشکل](docs/fa/faq.md)**
 
-## ۳. اسکریپت
+## ۳. ابزارها
+
+| فایل | کارش |
+|---|---|
+| [`patch_msp.py`](patch_msp.py) | نمایش، تغییر یا پیشنهاد عدد (`show` / `patch` / `suggest`). |
+| [`patch_ipsw.cmd`](patch_ipsw.cmd) | ویندوز: فایل `.ipsw` را رویش بکش و رها کن تا `_mod.ipsw` با ‎+1387 ساخته شود. |
+| [`redact_log.py`](redact_log.py) | سریال، ECID، UDID، ایمیل و اسم کاربر را **قبل از اشتراک‌گذاری** از لاگ پاک می‌کند. |
 
 [`patch_msp.py`](patch_msp.py) روی ویندوز، مک و لینوکس اجرا می‌شود. فقط Python 3.8 یا جدیدتر لازم دارد و به کتابخانه‌ی دیگری نیاز ندارد.
 
@@ -98,6 +143,10 @@ python3 patch_msp.py suggest restore.log             # suggests a value from you
 | iPhone 16 Pro | — | +1387 | — | Reddit |
 
 یک کاربر با iPhone 14 Pro گزارش داده که برایش جواب نداده است، ولی جزئیاتی نگفته. نتیجه ممکن است برای هر گوشی فرق کند.
+
+## به بقیه کمک کن
+
+جواب داد یا نداد؟ **[نتیجه‌ات را گزارش کن](../../issues/new?template=result.yml)** (اول `redact_log.py` را اجرا کن). هر گزارش جدول نتایج را برای نفر بعدی قابل‌اعتمادتر می‌کند.
 
 ## پروژه‌های مرتبط (همین مشکل، روش متفاوت)
 

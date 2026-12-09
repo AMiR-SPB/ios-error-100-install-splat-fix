@@ -95,8 +95,18 @@ def pick_targets(data, device_class):
     if not t:
         die("No matching Upgrade/Update identity found. Run 'show' and check --device-class.")
     if len(classes) > 1:
-        die("This IPSW supports several boards: " + ", ".join(classes) +
-            "\nRe-run with --device-class <one of them> (see docs for how to find yours).")
+        if sys.stdin.isatty():
+            print("This IPSW supports several boards:")
+            for n, c in enumerate(classes, 1):
+                print(f"  {n}) {c}")
+            ans = input("Which board is your device? (number or name, see docs/en/faq.md): ").strip()
+            pick = classes[int(ans) - 1] if ans.isdigit() and 0 < int(ans) <= len(classes) else ans
+            if pick not in classes:
+                die(f"Unknown board {pick!r}.")
+            t = [x for x in t if x[1] == pick]
+        else:
+            die("This IPSW supports several boards: " + ", ".join(classes) +
+                "\nRe-run with --device-class <one of them> (see docs for how to find yours).")
     return [x[0] for x in t]
 
 
