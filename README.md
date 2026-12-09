@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/AMiR-SPB/ios-error-100-install-splat-fix/actions/workflows/test.yml/badge.svg)](https://github.com/AMiR-SPB/ios-error-100-install-splat-fix/actions/workflows/test.yml)
 ![platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
-![python](https://img.shields.io/badge/python-3.8%2B-informational)
+![python](https://img.shields.io/badge/python-3.10%2B-informational)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![lang](https://img.shields.io/badge/docs-English%20%7C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-orange)
 
@@ -87,7 +87,7 @@ Problems or questions? → **[FAQ & troubleshooting](docs/en/faq.md)**
 | [`patch_ipsw.cmd`](patch_ipsw.cmd) | Windows: drag & drop an `.ipsw` onto it → `_mod.ipsw` with +1387. |
 | [`redact_log.py`](redact_log.py) | Removes serial, ECID, UDID, e-mails and user names from a log **before you share it**. |
 
-[`patch_msp.py`](patch_msp.py) runs on Windows, macOS and Linux. It needs Python 3.8+ and uses only the standard library.
+[`patch_msp.py`](patch_msp.py) runs on Windows, macOS and Linux. It needs Python 3.10+ and uses only the standard library.
 
 ```bash
 python3 patch_msp.py show    fw.ipsw                 # list build identities

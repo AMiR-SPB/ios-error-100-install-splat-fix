@@ -5,7 +5,7 @@ iPhone/iPad IPSW so the device's pre-install space check fails and the restore
 ramdisk purges caches before installing the Cryptex (fixes Error 100 / 0x06A6
 install_splat "Failed preallocation due to space" while keeping user data).
 
-Works on Windows, macOS and Linux. Python 3.8+ standard library only.
+Works on Windows, macOS and Linux. Python 3.10+ standard library only.
 
 Usage
 -----
