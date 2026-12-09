@@ -120,7 +120,7 @@ These are community reports (not independently verified), plus the author's own 
 
 | Device | Update | `MinimumSystemPartition` | Tool | Source |
 |---|---|---|---|---|
-| iPhone 14 Pro Max | 18.6 → 27.2.1 | 8914 → 10301 (+1387) | Windows, 3uTools | this repo's author |
+| iPhone 14 Pro Max (256 GB, ~8 GB free) | 18.6 → 27.2.1 | 8914 → 10301 (+1387) | Windows, 3uTools | ✅ **this repo's author: confirmed, all data intact** |
 | iPhone 12 | → beta | 8691 → 10078 (+1387) | macOS, idevicerestore | Reddit guide author |
 | iPhone 13 mini | 26.5.2 → 27.0.1 | 8569 → 9956 (+1387) | idevicerestore | Reddit |
 | iPhone 13 | 26.6.1 → 27.0.1 | 8572 → 10400 (+1828) | macOS, idevicerestore | idevicerestore issue #734 |

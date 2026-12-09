@@ -134,7 +134,7 @@ python3 patch_msp.py suggest restore.log             # suggests a value from you
 
 | گوشی | آپدیت | `MinimumSystemPartition` | ابزار | منبع |
 |---|---|---|---|---|
-| iPhone 14 Pro Max | 18.6 → 27.2.1 | 8914 → 10301 (+1387) | ویندوز، 3uTools | سازنده‌ی همین ریپو |
+| iPhone 14 Pro Max (۲۵۶ گیگ، حدود ۸ گیگ خالی) | 18.6 → 27.2.1 | 8914 → 10301 (+1387) | ویندوز، 3uTools | ✅ **سازنده‌ی همین ریپو: تأییدشده، همه‌ی اطلاعات حفظ شد** |
 | iPhone 12 | → بتا | 8691 → 10078 (+1387) | مک، idevicerestore | نویسنده‌ی راهنمای Reddit |
 | iPhone 13 mini | 26.5.2 → 27.0.1 | 8569 → 9956 (+1387) | idevicerestore | Reddit |
 | iPhone 13 | 26.6.1 → 27.0.1 | 8572 → 10400 (+1828) | مک، idevicerestore | idevicerestore issue #734 |
