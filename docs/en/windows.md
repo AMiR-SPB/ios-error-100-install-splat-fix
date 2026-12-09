@@ -41,6 +41,8 @@ python patch_msp.py patch fw.ipsw --add 1387 --device-class d74ap
 This writes `fw_mod.ipsw` and verifies the new value inside it. The original file is not changed.
 
 ### Option B: by hand with 7-Zip (the method the author actually used)
+
+No Python at all? Edit the file in Notepad++ instead → [manual.md](manual.md).
 1. Copy `fw.ipsw` to `fw_mod.ipsw`.
 2. Right-click `fw_mod.ipsw` → 7-Zip → **Open archive**, then drag `BuildManifest.plist` out into `E:\iphone`.
 3. `python patch_msp.py patch BuildManifest.plist --add 1387 --device-class d74ap`

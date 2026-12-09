@@ -62,6 +62,8 @@ python patch_msp.py patch fw.ipsw --add 1387 --device-class d74ap
 
 ### روش ب: دستی با 7-Zip (روشی که سازنده‌ی ریپو استفاده کرد)
 
+اصلاً Python نداری؟ فایل را با Notepad++ ویرایش کن ← [manual.md](manual.md)
+
 1. از `fw.ipsw` یک کپی بساز به اسم `fw_mod.ipsw`.
 2. روی `fw_mod.ipsw` راست‌کلیک کن، بعد 7-Zip و بعد **Open archive**. فایل `BuildManifest.plist` را با درگ به `E:\iphone` بکش بیرون.
 3. این دستور را بزن: `python patch_msp.py patch BuildManifest.plist --add 1387 --device-class d74ap`

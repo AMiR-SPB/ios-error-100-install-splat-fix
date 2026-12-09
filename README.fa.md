@@ -46,6 +46,9 @@ CHECKPOINT FAILURE:(FAILURE:100) [0x06A6] install_splat [0]D(failed to install s
 | **ویندوز** | 3uTools + این اسکریپت (یا 7-Zip) | [docs/fa/windows.md](docs/fa/windows.md) | ✅ تست‌شده توسط سازنده‌ی ریپو (iPhone 14 Pro Max) |
 | **مک** | `idevicerestore` | [docs/fa/macos.md](docs/fa/macos.md) | ✅ بیشترین گزارش موفق |
 | **لینوکس** | `idevicerestore` (ساخت از سورس) | [docs/fa/linux.md](docs/fa/linux.md) | ⚠️ همان ابزار مک، ولی کمتر تست شده |
+| **همه، بدون اسکریپت** | 7-Zip / ویرایشگر متن / PlistBuddy / ProperTree | [docs/fa/manual.md](docs/fa/manual.md) | ✅ نتیجه دقیقاً مثل اسکریپت |
+
+مشکل یا سؤال داری؟ ← **[سؤال‌های رایج و رفع مشکل](docs/fa/faq.md)**
 
 ## ۳. اسکریپت
 

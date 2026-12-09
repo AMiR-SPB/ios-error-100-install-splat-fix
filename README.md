@@ -44,6 +44,9 @@ How to get the log and read it → [docs/en/diagnose.md](docs/en/diagnose.md)
 | **Windows** | 3uTools + this script (or 7-Zip) | [docs/en/windows.md](docs/en/windows.md) | ✅ Tested by the repo author (iPhone 14 Pro Max) |
 | **macOS** | `idevicerestore` | [docs/en/macos.md](docs/en/macos.md) | ✅ Most community reports |
 | **Linux** | `idevicerestore` (built from source) | [docs/en/linux.md](docs/en/linux.md) | ⚠️ Same tool as macOS; less community testing |
+| **Any, no script** | 7-Zip / text editor / PlistBuddy / ProperTree | [docs/en/manual.md](docs/en/manual.md) | ✅ Same result as the script |
+
+Problems or questions? → **[FAQ & troubleshooting](docs/en/faq.md)**
 
 ## 3. The script
 
