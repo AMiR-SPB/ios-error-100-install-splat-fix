@@ -1,0 +1,7 @@
+*.ipsw
+*.log
+BuildManifest.plist
+BuildManifest.plist.orig
+ios-mod/
+check/
+__pycache__/
