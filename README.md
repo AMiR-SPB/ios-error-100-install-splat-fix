@@ -75,6 +75,7 @@ The script refuses to change anything except identities whose `Variant` contains
 - ✅ Make sure the log says `Customer Upgrade Install (IPSW)` / `Keep User Data` / `This restore will update the device without erasing user data`.
 - ✅ Keep the original IPSW unchanged. Work only on a copy.
 - ❌ Do not post your raw logs in public. They contain your **serial number and ECID**.
+- ⚠️ The fix works by making iOS run its **built-in low-space cleanup**. That cleanup clears caches and logs, and it *may* also purge locally cached photo/mail data or offload apps. Usually it only removes data iOS marks as purgeable, and every report so far says nothing important was lost. Still, nobody can promise that.
 
 ## Reported results
 
@@ -91,6 +92,15 @@ These are community reports (not independently verified), plus the author's own 
 | iPhone 16 Pro | — | +1387 | — | Reddit |
 
 One user with an iPhone 14 Pro reported that the method did not work for them, without details. Results can vary.
+
+## Related projects (same root cause, different approach)
+
+| Project | Approach | Platform | Status |
+|---|---|---|---|
+| [3SENN/iphone-stuck-in-recovery-full-storage](https://github.com/3SENN/iphone-stuck-in-recovery-full-storage) | Patches **idevicerestore** to declare a larger `Cryptex1,SystemOSSize` (`IDEVICERESTORE_CRYPTEX_SIZE_MIB=…`), and includes a value calculator | macOS (Linux should work) | Tested by the author on an iPhone 15 Pro, iOS 27.0.1 |
+| [SalmanTSP/SRecovery](https://github.com/SalmanTSP/SRecovery) · [website](https://salmantsp.github.io/SRecovery/error-100.html) | Windows GUI around the 3SENN patch, with log diagnostics, firmware download and checks | Windows 10/11 | Preview. One CLI case reported (iPhone 11, 27.2.1); the GUI is not yet validated on a real device |
+
+**Which one should I use?** All of them work the same way: they make the device's space check fail so that iOS cleans up first. This repo changes **`MinimumSystemPartition` in the IPSW**, so it needs **no patched tools**: stock 3uTools on Windows or stock idevicerestore is enough. The 3SENN method changes the **declared Cryptex size** inside a patched idevicerestore. If one method does not work for you, the other is a reasonable second try.
 
 ## Credits
 

@@ -81,6 +81,7 @@ python3 patch_msp.py suggest restore.log             # suggests a value from you
 - ✅ مطمئن شو در لاگ عبارت‌های `Customer Upgrade Install (IPSW)` یا `Keep User Data` یا `This restore will update the device without erasing user data` آمده است.
 - ✅ فایل IPSW اصلی را دست نزن و همیشه روی یک کپی کار کن.
 - ❌ لاگ خام را جایی عمومی منتشر نکن. لاگ **سریال و ECID گوشی** تو را دارد.
+- ⚠️ این روش با وادار کردن iOS به اجرای **پاک‌سازی خودکار کمبود فضا** کار می‌کند. این پاک‌سازی کش‌ها و لاگ‌ها را پاک می‌کند و *ممکن است* نسخه‌های ذخیره‌شده‌ی محلی عکس و ایمیل را هم پاک کند یا بعضی اپ‌ها را offload کند. معمولاً فقط چیزهایی پاک می‌شوند که iOS قابل‌پاک‌شدن علامت زده، و در همه‌ی گزارش‌ها تا الان چیز مهمی از دست نرفته. ولی هیچ‌کس نمی‌تواند تضمین کند.
 
 ## نتایج گزارش‌شده
 
@@ -97,6 +98,15 @@ python3 patch_msp.py suggest restore.log             # suggests a value from you
 | iPhone 16 Pro | — | +1387 | — | Reddit |
 
 یک کاربر با iPhone 14 Pro گزارش داده که برایش جواب نداده است، ولی جزئیاتی نگفته. نتیجه ممکن است برای هر گوشی فرق کند.
+
+## پروژه‌های مرتبط (همین مشکل، روش متفاوت)
+
+| پروژه | روش | سیستم‌عامل | وضعیت |
+|---|---|---|---|
+| [3SENN/iphone-stuck-in-recovery-full-storage](https://github.com/3SENN/iphone-stuck-in-recovery-full-storage) | **idevicerestore** را پچ می‌کند تا اندازه‌ی `Cryptex1,SystemOSSize` بزرگ‌تر اعلام شود (`IDEVICERESTORE_CRYPTEX_SIZE_MIB=…`)، و یک ماشین‌حساب برای محاسبه‌ی عدد دارد | مک (احتمالاً لینوکس) | سازنده‌اش روی iPhone 15 Pro با iOS 27.0.1 تست کرده |
+| [SalmanTSP/SRecovery](https://github.com/SalmanTSP/SRecovery) · [سایت](https://salmantsp.github.io/SRecovery/error-100.html) | یک برنامه‌ی گرافیکی ویندوزی بر پایه‌ی پچ 3SENN، همراه با تحلیل لاگ، دانلود فریمور و چک‌های ایمنی | ویندوز ۱۰ و ۱۱ | نسخه‌ی پیش‌نمایش. یک مورد موفق با خط فرمان گزارش شده (iPhone 11، iOS 27.2.1)؛ نسخه‌ی گرافیکی هنوز روی گوشی واقعی تست کامل نشده |
+
+**کدام را استفاده کنم؟** همه‌شان یک کار می‌کنند: کاری می‌کنند که چک فضای گوشی شکست بخورد تا iOS اول پاک‌سازی کند. این ریپو **`MinimumSystemPartition` را داخل IPSW** تغییر می‌دهد، پس **هیچ ابزار پچ‌شده‌ای لازم ندارد**: همان 3uTools معمولی در ویندوز یا همان idevicerestore معمولی کافی است. روش 3SENN **اندازه‌ی اعلام‌شده‌ی Cryptex** را داخل یک idevicerestore پچ‌شده تغییر می‌دهد. اگر یکی جواب نداد، دیگری گزینه‌ی خوبی برای تلاش دوم است.
 
 ## تشکر
 
